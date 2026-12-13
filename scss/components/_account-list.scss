@@ -1,0 +1,41 @@
+@use '../design';
+
+// A list of account-like rows: an identity (avatar, name, ...) on the left and an action on the right,
+// with extra full-width content (.account-list-item-details) spanning below them when needed. The row has
+// generous padding and a hover/focus highlight across its whole width, so it is obvious which account an
+// action applies to. The negative inline margin extends that highlight into the surrounding padding
+// (for example a card's) while keeping the row's contents aligned with it.
+.account-list-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: design.app-value('account-list-item-gap');
+  padding: design.app-value('account-list-item-padding-vertical') design.app-value('account-list-item-padding-horizontal');
+  margin-inline: calc(#{design.app-value('account-list-item-padding-horizontal')} * -1);
+  border-radius: design.app-value('account-list-item-border-radius');
+  transition-property: background-color;
+  transition-duration: 0.15s;
+
+  @include design.if-prefers-reduced-motion {
+    transition: none !important;
+  }
+
+  &:hover,
+  &:focus-within {
+    background-color: design.app-color('account-list-item-hover-bg');
+  }
+
+  &:not(:last-child) {
+    margin-bottom: design.app-value('account-list-spacing');
+  }
+}
+
+.account-list-item-details {
+  grid-column: 1 / -1;
+  margin-top: design.app-value('account-list-item-details-spacing');
+
+  // The collapsible confirmations this is often used with only take up that margin while visible
+  &.collapsible:not(.visible) {
+    margin-top: 0;
+  }
+}

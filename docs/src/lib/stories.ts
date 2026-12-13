@@ -216,6 +216,12 @@ const iconStory = (set: IconSet): Story => ({
 ${buttonRow(set, true)('primary')}`,
 });
 
+const accountAvatar = (name: string) =>
+  `<img class="avatar" style="--size: 40px" alt="Avatar of ${name}" src="data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#5865f2"/><circle cx="32" cy="26" r="11" fill="#fff"/><path d="M10 64c2-16 12-22 22-22s20 6 22 22z" fill="#fff"/></svg>')}">`;
+
+const accountListButton = (label: string) =>
+  `<button type="button" class="button"><span class="button-content"><span class="button-text">${label}</span></span></button>`;
+
 export const stories: Story[] = [
   {
     id: 'alerts',
@@ -354,6 +360,39 @@ ${comboboxStacking(true)}
     html: `<div class="button-group separated">
 ${[24, 48, 96].map((size) => `  <img class="avatar" style="--size: ${size}px" alt="${size}px avatar" src="data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#5865f2"/><circle cx="32" cy="26" r="11" fill="#fff"/><path d="M10 64c2-16 12-22 22-22s20 6 22 22z" fill="#fff"/></svg>')}">`).join('\n')}
 </div>`,
+  },
+  {
+    id: 'account-list',
+    title: 'Account list',
+    description:
+      'Rows of accounts (or similar identities): the two columns put the identity on the left and an action on the right, and the whole row highlights on hover and while it contains focus, so it is clear which account an action applies to. Extra content for a row goes in .account-list-item-details, spanning the full width underneath.',
+    html: `<div class="card">
+  <div class="account-list">
+    <div class="account-list-item">
+      <span style="display: flex; align-items: center; gap: .5em">${accountAvatar('Firstname Lastname')}<span>Firstname Lastname</span></span>
+      ${accountListButton('Unlink')}
+    </div>
+    <div class="account-list-item">
+      <span style="display: flex; align-items: center; gap: .5em">${accountAvatar('Second Account')}<span>Second Account</span></span>
+      ${accountListButton('Unlink')}
+      <div class="account-list-item-details">
+        <div class="alert info">
+          <div class="alert-content">
+            <div class="alert-text">Details for this account, spanning the full width of its row.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="account-list-item">
+      <span style="display: flex; align-items: center; gap: .5em">${accountAvatar('Third Account')}<span>Third Account</span></span>
+      ${accountListButton('Link')}
+    </div>
+  </div>
+</div>`,
+    notes: [
+      'The row highlight bleeds into the surrounding padding by the horizontal item padding (<code class="code-span">--ht-value-account-list-item-padding-horizontal</code>), so the list wants a padded parent at least that wide, such as the card here. Without one the highlight can overflow the parent.',
+      'Only the layout and the highlight come from the framework: how you lay out the identity in the first column (avatar, name, and so on) is up to your markup.',
+    ],
   },
   {
     id: 'progress',
